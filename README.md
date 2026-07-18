@@ -1,6 +1,6 @@
 # 🛍️ Customer Shopping Behaviour Analysis — End-to-End Data Analytics Project
 
-A complete, industry-standard, end-to-end data analytics workflow that mirrors real-world responsibilities of professional analysts — from raw data ingestion and cleaning, through SQL-powered business intelligence, to an interactive Excel dashboard.
+A complete end-to-end data analytics workflow. From raw data ingestion and cleaning, through SQL-powered business intelligence, to an interactive Excel dashboard.
 
 ---
 
@@ -85,37 +85,6 @@ Executed **10 business-focused queries** directly against the `customer` table:
 | Q9 | Do repeat buyers (5+ purchases) tend to subscribe? |
 | Q10 | Revenue contribution by age group |
 
-<details>
-<summary>📂 View Sample Query — Customer Segmentation (Q7)</summary>
-
-```sql
-WITH customer_type AS (
-    SELECT customer_id, previous_purchases,
-        CASE
-            WHEN previous_purchases = 1 THEN 'New'
-            WHEN previous_purchases BETWEEN 2 AND 10 THEN 'Returning'
-            ELSE 'Loyal'
-        END AS customer_segment
-    FROM customer
-)
-SELECT customer_segment, COUNT(*) AS "Number of Customers"
-FROM customer_type
-GROUP BY customer_segment;
-```
-</details>
-
-<details>
-<summary>📂 View Sample Query — Revenue by Age Group (Q10)</summary>
-
-```sql
-SELECT
-    age_group,
-    SUM(purchase_amount) AS total_revenue
-FROM customer
-GROUP BY age_group
-ORDER BY total_revenue DESC;
-```
-</details>
 
 ### 4️⃣ Interactive Excel Dashboard
 
@@ -161,25 +130,6 @@ ORDER BY total_revenue DESC;
 6. **Open** your PostgreSQL client (pgAdmin / DBeaver) and run queries from `Customer Shopping Behavior Analysis_sql_queries.sql`
 7. **Open** `customer behaviour project.xlsx` to explore the interactive dashboard
 
----
-
-## 📁 Dataset
-
-The dataset contains customer shopping transaction records with the following key fields:
-
-| Column | Description |
-|---|---|
-| `customer_id` | Unique customer identifier |
-| `age` / `age_group` | Customer age and derived age segment |
-| `gender` | Customer gender |
-| `item_purchased` | Product purchased |
-| `category` | Product category |
-| `purchase_amount` | Transaction value (USD) |
-| `review_rating` | Customer review score (1–5) |
-| `subscription_status` | Whether the customer has an active subscription |
-| `discount_applied` | Whether a discount was applied |
-| `previous_purchases` | Number of prior transactions |
-| `shipping_type` | Shipping method selected |
 
 ---
 
@@ -195,7 +145,7 @@ A detailed PDF report (`Customer Shopping Behavior Analysiss.pdf`) is included, 
 
 ## 🙋‍♂️ Author
 
-**Atik** — Aspiring Data Analyst passionate about turning raw data into meaningful business stories.
+**Atik** 
 
 - Tools used: Python · SQL · PostgreSQL · Excel · ngrok · Google Colab
 
